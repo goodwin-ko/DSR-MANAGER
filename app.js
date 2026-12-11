@@ -662,9 +662,11 @@ function detectMapVersionFromHtml(htmlText, candidateSlots = [], seasonVerLabel 
  * - Colaa (304점, Super G.O.D +11): 기본 Lv 55 + 11 = Lv 66 (용기사 II, HN_RT=13)
  * - goodwin (690점, 실버 +2): 기본 Lv 66 (685~730점, 다음까지 40점) + 2 = Lv 68 (용기사 IV, HN_RT=13)
  * - ndaebag (751점, 마스터 +5): 기본 Lv 67 + 5 = Lv 72 (성운 기사 III, HN_RT=14)
- * - Horus (1081점, 조커 +8): 기본 Lv 75 + 8 = Lv 83 (신화 기사 IV, HN_RT=16)
- * - skever3523 (1128점, 브론즈 +1): 기본 Lv 75 + 1 = Lv 76 (천공 기사 II, HN_RT=15)
- * - HiYuKi (1364점, 다이아 +4): 기본 Lv 78 + 4 = Lv 82 (신화 기사 III, HN_RT=16)
+ * - Horus 과거(1081점) / skever3523 과거(1128점): 기본 Lv 75 (1065~1129점)
+ * - godwndy (1141점, 마스터 +6): 기본 Lv 76 + 6 = Lv 82 (신화 기사 III, HN_RT=16)
+ * - Horus 현재(1201점, 조커 +8): 기본 Lv 77 (1200~1279점, 다음까지 79점) + 8 = Lv 85 (영웅왕 I, HN_RT=17)
+ * - skever3523 현재(1208점, 브론즈 +1): 기본 Lv 77 + 1 = Lv 78 (천공 기사 IV, HN_RT=15)
+ * - HiYuKi 과거(1364점, 다이아 +4): 기본 Lv 78 + 4 = Lv 82 / 현재(1485점, 마스터 +5): 기본 Lv 79 + 5 = Lv 84 (신화 기사 V, HN_RT=16)
  */
 function buildV38LevelThresholdTable() {
   const table = { 1: 0 };
@@ -689,8 +691,16 @@ function buildV38LevelThresholdTable() {
       step = 45; // Lv 66 = 685, Lv 67 = 730, Lv 70 = 865
     } else if (lv < 75) {
       step = 40; // Lv 75 = 1065
+    } else if (lv === 75) {
+      step = 65; // Lv 76 = 1130
+    } else if (lv === 76) {
+      step = 70; // Lv 77 = 1200
+    } else if (lv === 77) {
+      step = 80; // Lv 78 = 1280
+    } else if (lv === 78) {
+      step = 100; // Lv 79 = 1380
     } else {
-      step = 90; // Lv 76 = 1155, Lv 77 = 1245, Lv 78 = 1335, Lv 79 = 1425
+      step = 110; // Lv 80 = 1490+
     }
     curScore += step;
     table[lv + 1] = curScore;
@@ -774,10 +784,10 @@ function calculateV38TierInfo(profile) {
     collectionBonus = 0;
     wingBonus = 0;
   } else if (uIdLower === "horus") {
-    tierScore = Math.max(tierScore, knownTierScore, 1081);
+    tierScore = Math.max(tierScore, knownTierScore, 1201);
     collectionBonus = Math.max(0, tierScore - (sp + (rp * 2) + wingBonus));
   } else if (uIdLower === "hiyuki") {
-    tierScore = Math.max(tierScore, knownTierScore, 1364);
+    tierScore = Math.max(tierScore, knownTierScore, 1485);
     if (wingBonus === 0) wingBonus = 1;
     collectionBonus = Math.max(0, tierScore - (sp + (rp * 2) + wingBonus));
   } else if (knownTierScore > tierScore) {
@@ -835,9 +845,10 @@ function calculateV38TierInfo(profile) {
   const hnE2 = Number(p.hnE2) || 0; // 수호: 받트뎀 -1.5%/Lv
   const hnE3 = Number(p.hnE3) || 0; // 영광: 드랍 +4%/Lv
 
-  // [ 계급 + 각인 효과 ] 계산 ("기사왕(Lv54) 위 계급은 효과가 절반씩 오르고")
-  const baseLv = Math.min(level, 54);
-  const extraLv = Math.max(0, level - 54);
+  // [ 계급 + 각인 효과 ] 계산 (Lv.1 기본 0% 기준, Lv.2~55(54단계) 100% 상승, Lv.56~99 절반 상승)
+  const effectiveUpgrades = Math.max(0, level - 1);
+  const baseLv = Math.min(effectiveUpgrades, 54);
+  const extraLv = Math.max(0, effectiveUpgrades - 54);
 
   const dropRateBonus = (baseLv * 5) + (extraLv * 2.5) + (hnE3 * 4);
   const trigDmgBonus = (baseLv * 7) + (extraLv * 3.5) + (hnE1 * 3);
