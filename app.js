@@ -955,6 +955,10 @@ function calculateTotalTriggerCombatStats(profile) {
             relicBaseTrigDmg += lv * 20;
             relicDmgReduce += lv * 3;
             break;
+          case "HRL_B_SUN":
+            relicBaseTrigDmg += lv * 23;
+            relicDmgReduce += lv * 3.5;
+            break;
           case "DRL_TAEGUK":
             relicBaseTrigDmg += lv * 50;
             relicDmgReduce += lv * 5;
@@ -2064,7 +2068,9 @@ function calculatePetStatsInfo(petName, petIdx = 0, petExp = 1818149888) {
   let maxPetStats = 2612632;
   let tierLabel = "Lv.1 기본 펫";
 
-  if (cleanName.includes("Lv14") || cleanName.includes("서리용") || petIdx === 70) {
+  if (cleanName.includes("Lv15") || cleanName.includes("일륜룡") || petIdx === 71) {
+    maxPetStats = 32000000; tierLabel = "Lv.15 일륜 펫";
+  } else if (cleanName.includes("Lv14") || cleanName.includes("서리용") || petIdx === 70) {
     maxPetStats = 28000000; tierLabel = "Lv.14 카오스 펫";
   } else if (cleanName.includes("Lv13") || cleanName.includes("벨러그") || petIdx === 69) {
     maxPetStats = 24500000; tierLabel = "Lv.13 카오스 펫";
@@ -2924,7 +2930,7 @@ function resolveEquippedPetFromPetData(pData) {
     mapVersion = finalVerInfo.mapVersionStr || mapVersion;
     // "시즌포인트획득"의 버전(예: "v37", "v38")이 최신 맵 메이저 버전(예: v38)과 일치할 때만 현재 시즌 클리어로 판정!
     const earnedSeasonMajor = parseInt(String(seasonVersionLabel || "").replace(/[^0-9]/g, ""), 10) || 0;
-    const latestMapMajor = Math.max(38, finalVerInfo.majorVer || 38);
+    const latestMapMajor = Math.max(39, finalVerInfo.majorVer || 39);
     isSeasonCompleted = (earnedSeasonMajor >= latestMapMajor);
     if (typeof updateTopDetectedMapVersionUI === "function") {
       updateTopDetectedMapVersionUI(mapVersion, nicName);
@@ -3330,18 +3336,33 @@ function updateProfileStatsUI() {
   }
 
   const swState = (typeof resolveSwordSystemState === "function") ? resolveSwordSystemState() : null;
+  const upLvMap = (swState && swState.upgradeLevels) ? swState.upgradeLevels : (currentProfile.swordUpgradeLevels || {});
   let swordDisplayName = SACRED_SWORDS_MAP[currentProfile.swordCode] || "미설정";
+  const isAdvancedSword = ["nBLSwrodUP1", "nBLSwrodUP2", "nBLSwrodUP3", "nBLSwrodUP4"].includes(currentProfile.swordCode);
   if (currentProfile.swordCode === "nBLSwrodUP1") {
-    swordDisplayName = (swState && swState.isDurendalUnlocked) ? "✨ 듀란달 [4대 성검 전승]" : "🔒 듀란달 [미해금]";
+    const up = upLvMap["nBLSwrodUP1"] || 0;
+    swordDisplayName = (swState && swState.isDurendalUnlocked) ? `✨ 듀란달+${up}` : "🔒 듀란달 [미해금]";
   } else if (currentProfile.swordCode === "nBLSwrodUP2") {
-    swordDisplayName = "🔮 칼라드볼그 [1차 진화]";
+    const up = upLvMap["nBLSwrodUP2"] || 0;
+    swordDisplayName = `🔮 칼라드볼그+${up}`;
   } else if (currentProfile.swordCode === "nBLSwrodUP3") {
-    swordDisplayName = "☀️ 솔라리스 [2차 진화]";
+    const up = upLvMap["nBLSwrodUP3"] || 0;
+    swordDisplayName = `☀️ 솔라리스+${up}`;
   } else if (currentProfile.swordCode === "nBLSwrodUP4") {
-    swordDisplayName = "👑 엑스칼리버 [최종 궁극]";
+    const up = upLvMap["nBLSwrodUP4"] || 0;
+    swordDisplayName = `👑 엑스칼리버+${up}`;
+  } else if (currentProfile.swordCode === "nBLSwrodUP5") {
+    const up = upLvMap["nBLSwrodUP5"] || 0;
+    swordDisplayName = `💠 아발론+${up}`;
+  } else if (currentProfile.swordCode === "nBLSwrodUP6") {
+    const up = upLvMap["nBLSwrodUP6"] || 0;
+    swordDisplayName = `🔱 롱기누스+${up}`;
+  } else if (currentProfile.swordCode === "nBLSwrodUP7") {
+    const up = upLvMap["nBLSwrodUP7"] || 0;
+    swordDisplayName = `🌌 에테르니아+${up}`;
   }
   const spiritLvVal = (swState && swState.spiritLevel) || currentProfile.spiritLevel || 0;
-  const swordLvPart = (currentProfile.swordLevel > 0) ? ` (Lv.${currentProfile.swordLevel})` : "";
+  const swordLvPart = (currentProfile.swordLevel > 0) ? (isAdvancedSword ? ` (마스터리 Lv.${currentProfile.swordLevel})` : ` (Lv.${currentProfile.swordLevel})`) : "";
   const spiritLvPart = (spiritLvVal > 0) ? ` · 정령 Lv.${spiritLvVal}` : "";
   document.getElementById("valSacredSword").textContent = `${swordDisplayName}${swordLvPart}${spiritLvPart}`;
 
@@ -4046,6 +4067,8 @@ function getRelicBuffDetails(relic, level) {
       return `트리거 데미지 +${lv * 17}% · 아이템 드랍률 +${lv * 11}% · 룬 효과 +${(lv * 0.5).toFixed(1)}% · 룬 드랍률 +${lv * 3}%`;
     case "HRL_B_STAR":
       return `트리거 데미지 +${lv * 20}% · 받는 트리거 뎀감 -${lv * 3}% · 룬 효과 +${lv * 1}% · 룬 드랍률 +${lv * 5}%`;
+    case "HRL_B_SUN":
+      return `트리거 데미지 +${lv * 23}% · 받는 트리거 뎀감 -${(lv * 3.5).toFixed(1).replace(/\.0$/, '')}% · 룬 효과 +${(lv * 1.5).toFixed(1).replace(/\.0$/, '')}% · 룬 드랍률 +${lv * 7}%`;
     case "DRL_TAEGUK":
       return `드랍률 +${lv * 25}% · 트리거 데미지 +${lv * 50}% · 성력 +${lv * 1} · 받는 트리거 뎀감 -${lv * 5}% · 스코어 +${lv * 2}점`;
     default:
@@ -4172,6 +4195,10 @@ function renderRelicsTab() {
           case "HRL_B_STAR":
             totalBaseTriggerDmg += userLevel * 20;
             totalDmgReduce += userLevel * 3;
+            break;
+          case "HRL_B_SUN":
+            totalBaseTriggerDmg += userLevel * 23;
+            totalDmgReduce += userLevel * 3.5;
             break;
           case "DRL_TAEGUK":
             totalDropRate += userLevel * 25;
@@ -4470,7 +4497,7 @@ function renderRunesTab() {
             <span class="char-tag-badge ${badgeClass}" style="font-size:10.5px;">${badgeText}</span>
           </div>
           <div class="item-sub" style="margin-top:4px; font-size:11.5px;">
-            강화 단계: <strong style="color:${isAdv ? '#38bdf8' : 'var(--text-main)'};">Lv.${userLv}</strong> / 기본 Lv.${rune.baseMaxLevel} (상급 최대 Lv.${rune.advMaxLevel})
+            강화 단계: <strong style="color:${isAdv ? '#38bdf8' : 'var(--text-main)'};">Lv.${userLv}</strong> / 기본 Lv.${rune.baseMaxLevel} (상급 Lv.70 · 카오스 최대 Lv.${rune.advMaxLevel})
           </div>
           <div style="margin:6px 0; height:6px; background:rgba(255,255,255,0.07); border-radius:999px; overflow:hidden;">
             <div style="width:${pct}%; height:100%; background:${isEquipped ? 'linear-gradient(90deg, #facc15, #f59e0b)' : 'linear-gradient(90deg, #10b981, #38bdf8)'};"></div>
@@ -4624,7 +4651,7 @@ function renderRunesTab() {
       <div class="relic-box-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:10px 14px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); border-radius:8px; flex-wrap:wrap; gap:8px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="font-size:18px;">🐮</span>
-          <strong style="font-size:14.5px; color:#ffffff;">1. 일반 룬 & 상급 룬 6종 (기본 최대 Lv.50 ➔ 상급 룬 돌파 시 최대 Lv.70)</strong>
+          <strong style="font-size:14.5px; color:#ffffff;">1. 일반 · 상급 · 카오스 룬 6종 (기본 Lv.50 ➔ 상급 Lv.70 ➔ 카오스 최대 Lv.90)</strong>
         </div>
         <span style="font-size:11.5px; color:#38bdf8; font-weight:700;">콩 소모 없음 · 사냥터 드랍 룬 아이템으로 강화</span>
       </div>
@@ -4716,7 +4743,10 @@ function resolveSwordSystemState() {
     "nBLSwrodUP1": 6,
     "nBLSwrodUP2": 7,
     "nBLSwrodUP3": 8,
-    "nBLSwrodUP4": 9
+    "nBLSwrodUP4": 9,
+    "nBLSwrodUP5": 10,
+    "nBLSwrodUP6": 11,
+    "nBLSwrodUP7": 12
   };
 
   let gKind = parseInt(raw["GodSwordKind"], 10) || codeToKind[currentProfile.swordCode] || 1;
@@ -4761,7 +4791,10 @@ function resolveSwordSystemState() {
     "nBLSwrodUP1": hasDurendalFlag ? 1 : 0,
     "nBLSwrodUP2": (upRaw["nBLSwrodUP2"] > 0 || gKind >= 7) ? 1 : 0,
     "nBLSwrodUP3": (upRaw["nBLSwrodUP3"] > 0) ? Math.min(9, upRaw["nBLSwrodUP3"]) : (gKind >= 8 ? (gKind >= 9 ? 9 : 1) : 0),
-    "nBLSwrodUP4": (upRaw["nBLSwrodUP4"] > 0) ? Math.min(9, upRaw["nBLSwrodUP4"]) : (gKind >= 9 ? 1 : 0)
+    "nBLSwrodUP4": (upRaw["nBLSwrodUP4"] > 0) ? Math.min(9, upRaw["nBLSwrodUP4"]) : (gKind >= 9 ? 1 : 0),
+    "nBLSwrodUP5": (upRaw["nBLSwrodUP5"] > 0) ? Math.min(10, upRaw["nBLSwrodUP5"]) : (gKind >= 10 ? 1 : 0),
+    "nBLSwrodUP6": (upRaw["nBLSwrodUP6"] > 0) ? Math.min(10, upRaw["nBLSwrodUP6"]) : (gKind >= 11 ? 1 : 0),
+    "nBLSwrodUP7": (upRaw["nBLSwrodUP7"] > 0) ? Math.min(10, upRaw["nBLSwrodUP7"]) : (gKind >= 12 ? 1 : 0)
   };
 
   // 4대 성검 모두 습득 & Lv.9 달성 시 듀란달 해금 조건 충족
@@ -4850,7 +4883,10 @@ function renderSwordStatusSummary() {
     6: { name: "6번: 듀란달", icon: "🌟", rank: "4대 성검 전승" },
     7: { name: "7번: 칼라드볼그", icon: "🔮", rank: "1차 진화 성검" },
     8: { name: "8번: 솔라리스", icon: "☀️", rank: "2차 진화 성검" },
-    9: { name: "9번: 엑스칼리버", icon: "👑✨", rank: "최종 궁극 성검" }
+    9: { name: "9번: 엑스칼리버", icon: "👑✨", rank: "최종 궁극 성검" },
+    10: { name: "10번: 아발론", icon: "💠⚔️", rank: "V39 신화 성검" },
+    11: { name: "11번: 롱기누스", icon: "🔱✨", rank: "V39 신화 성검" },
+    12: { name: "12번: 에테르니아", icon: "🌌👑", rank: "V39 최종 성검" }
   };
   const curSword = kindNames[gKind] || kindNames[1];
 

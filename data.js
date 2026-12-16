@@ -6,14 +6,42 @@
 // ==========================================
 // 0. 시스템 버전 및 패치 히스토리 관리 (패치 시마다 버전 업 & 내용 반영)
 // ==========================================
-const APP_VERSION = "v38.2.4";
-const APP_RELEASE_DATE = "2026.11.20";
+const APP_VERSION = "v39.0.0";
+const APP_RELEASE_DATE = "2026.12.12";
 
 const PATCH_HISTORY = [
   {
+    version: "v39.0.0",
+    date: "2026.12.16",
+    badge: "LATEST",
+    title: "V39 정식 대규모 업데이트 · 성검 12단계(성역) · 총사령관 바하무트/크로노스 · 일륜 묶음 · 잠긴 왕도/예언자의 묘역",
+    items: [
+      {
+        icon: "🏰",
+        title: "v39 시즌 시작 & 시즌 참여 보상(-시즌포인트) 최종 조건 갱신 (정산 2027.1.12 / 종료 2027.1.19)",
+        desc: "반지 [여명의 반지], 목걸이 [새벽 사냥꾼의 목걸이](빛바랜 성채), 문장 [왕도의 문장], 갑옷 [몰락한 왕의 갑주](잠긴 왕도), 인장 [인장 Lv4](예언자의 묘역)으로 갱신되었습니다. (2026 크리스마스 산타의 심부름 & 2027 신년 세트 3종/신년 양/새해 복 받기 이벤트 진행)"
+      },
+      {
+        icon: "⚔️",
+        title: "신규 성검 3종 [아발론 · 롱기누스 · 에테르니아] · [성검의 성역 1~12층] & 총사령관 바하무트/크로노스",
+        desc: "엑스칼리버 이후 레드콩/블루콩으로 강화하는 10~12단계 성검과 성검의 성역(6층 도전자 / 12층 정복자 칭호)이 추가되었습니다. 또한 4번째 총사령관 [바하무트](용기사)와 5번째 총사령관 [크로노스](시간의 지배자)가 합류했습니다."
+      },
+      {
+        icon: "☀️",
+        title: "후원 최상위 [일륜(태양)] 묶음 · 카오스 룬(Lv.90) · 고유 유물 6종[유물 부위] · 장비 부위 정리",
+        desc: "창고 [일륜 삼족오], [일륜 날개], 유물 [일륜의 태양 성물], Lv.15 펫 [카오스 일륜룡]이 추가되었습니다. 카오스 카우방에서 Lv.90 확장 카오스 룬 6종과 거래 가능한 고유 유물 6종을 획득할 수 있으며, 무기·목걸이·반지·투구·악세사리 부위가 분리되었습니다."
+      },
+      {
+        icon: "👑",
+        title: "계급 19단계 전체 해금 목록 · 날개 MAX 보너스(최대 +7) · v39 시즌 칭호 [여명의 개척자]",
+        desc: "실버 기사~대륙의 군주 19단계 전체 표기 및 눈꽃 날개 계급점수 포함, 날개 MAX 보너스(최대 계급Lv +7), v39 시즌 칭호 [여명의 개척자], 후원자 포탈 명령(-카우방/-헬카우방/-카오스카우방) 및 성검 한 줄 표기가 반영되었습니다."
+      }
+    ]
+  },
+  {
     version: "v38.2.4",
     date: "2026.11.20",
-    badge: "LATEST",
+    badge: "UPDATE",
     title: "트뎀/받트뎀 분리 계산 · 영웅 아이템 능력치 연동 · V38 신규 아이템(상급 룬/조합서/그리폰의날개) 업데이트",
     items: [
       {
@@ -720,7 +748,10 @@ const SACRED_SWORDS_MAP = {
   "nBLSwrodUP1": "듀란달",
   "nBLSwrodUP2": "칼라드볼그",
   "nBLSwrodUP3": "솔라리스",
-  "nBLSwrodUP4": "엑스칼리버"
+  "nBLSwrodUP4": "엑스칼리버",
+  "nBLSwrodUP5": "아발론",
+  "nBLSwrodUP6": "롱기누스",
+  "nBLSwrodUP7": "에테르니아"
 };
 
 // V38 세분화 성검 시스템 데이터베이스 (1~9번 성검 도감, 마스터리, 정령 3대 시스템)
@@ -859,6 +890,57 @@ const SWORD_SYSTEM_V38 = {
       upgradeDesc: "Lv당 검기 · 마스터리 데미지 +10%, 성검 소환 쿨타임 8초 감소 (최대 Lv.9)",
       masterySpecial: "75% 확률로 100 × 엑스칼리버 마스터리 Lv × (힘+민첩+지능) 폭풍 검기 발동",
       req: "솔라리스 마스터리 Lv.100 & 솔라리스 업그레이드 MAX 후 성검 소환 시 진화"
+    },
+    {
+      id: 10,
+      code: "nBLSwrodUP5",
+      kind: 10,
+      name: "아발론",
+      icon: "💠⚔️",
+      rank: "신화 성검 (10번)",
+      category: "V39 상위 성검",
+      desc: "엑스칼리버 MAX 이후 레드콩 1개로 구매 · 블루콩 1개당 Lv+1 (최대 Lv.10)",
+      spiritModel: "아발론 수호 정령",
+      spiritCoeff: 180,
+      spiritHeal: "8% (생명력 · 마나)",
+      upgradeMax: 9,
+      upgradeDesc: "엑스칼리버 효과 계승 + 레벨당 검기 · 마스터리 데미지 +5% 추가",
+      stats: "구매·강화한 성검은 시즌이 바뀌어도 유지",
+      req: "엑스칼리버 MAX 달성 시 상점 성검 탭 9번 칸 구매 해금 (레드콩/블루콩 전용)"
+    },
+    {
+      id: 11,
+      code: "nBLSwrodUP6",
+      kind: 11,
+      name: "롱기누스",
+      icon: "🔱✨",
+      rank: "신화 성검 (11번)",
+      category: "V39 상위 성검",
+      desc: "아발론 MAX 이후 레드콩 1개로 구매 · 블루콩 1개당 Lv+1 (최대 Lv.10)",
+      spiritModel: "롱기누스 수호 정령",
+      spiritCoeff: 200,
+      spiritHeal: "8% (생명력 · 마나)",
+      upgradeMax: 9,
+      upgradeDesc: "엑스칼리버 효과 계승 + 성검마다 레벨당 검기 · 마스터리 데미지 +5% 추가",
+      stats: "구매·강화한 성검은 시즌이 바뀌어도 유지",
+      req: "아발론 MAX 달성 시 상점 성검 탭 10번 칸 구매 해금 (레드콩/블루콩 전용)"
+    },
+    {
+      id: 12,
+      code: "nBLSwrodUP7",
+      kind: 12,
+      name: "에테르니아",
+      icon: "🌌👑",
+      rank: "최종 신화 성검 (12번)",
+      category: "V39 최종 성검",
+      desc: "롱기누스 MAX 이후 레드콩 1개로 구매 · 블루콩 1개당 Lv+1 (최대 Lv.10)",
+      spiritModel: "에테르니아 수호 정령",
+      spiritCoeff: 220,
+      spiritHeal: "8% (생명력 · 마나)",
+      upgradeMax: 9,
+      upgradeDesc: "성검의 성역 남은 시간 60초 시 1회 시간 정지(+60초) · 검기/마스터리 추가 강화",
+      stats: "구매·강화한 성검은 시즌이 바뀌어도 유지",
+      req: "롱기누스 MAX 달성 시 상점 성검 탭 11번 칸 구매 해금 (레드콩/블루콩 전용)"
     }
   ],
   spiritSkills: [
@@ -1151,7 +1233,8 @@ const RELICS_DATABASE = [
     items: [
       { code: "HRL_B_ROZ", name: "로잔티움의 파멸 성물", source: "로잔티움의 성물 소유시", maxLevel: 9, option: "로잔티움의 성물 소유시, 로잔티움의 파멸 성물 레벨에 따라 효과 증가 / 레벨당 아이템 드랍률 +10%, 트리거 데미지 +15%", baseVal: 15, unit: "%", type: "special" },
       { code: "HRL_B_MOON", name: "월궁의 달빛 성물 [V38 신규]", source: "로잔티움의 파멸 성물 MAX(Lv.9) 달성시 해금", maxLevel: 9, option: "레벨당 트리거 데미지 +17%, 아이템 드랍률 +11%, 룬 효과 +0.5%, 룬 드랍률 +3% (최대 Lv.9)", baseVal: 17, unit: "%", type: "special" },
-      { code: "HRL_B_STAR", name: "별무리의 은하 성물 [V38 신규]", source: "월궁의 달빛 성물 MAX(Lv.9) 달성시 해금", maxLevel: 9, option: "레벨당 트리거 데미지 +20%, 받는 트리거 데미지 -3%(최대 -27%), 룬 효과 +1%, 룬 드랍률 +5% (최대 Lv.9)", baseVal: 20, unit: "%", type: "special" }
+      { code: "HRL_B_STAR", name: "별무리의 은하 성물 [V38 신규]", source: "월궁의 달빛 성물 MAX(Lv.9) 달성시 해금", maxLevel: 9, option: "레벨당 트리거 데미지 +20%, 받는 트리거 데미지 -3%(최대 -27%), 룬 효과 +1%, 룬 드랍률 +5% (최대 Lv.9)", baseVal: 20, unit: "%", type: "special" },
+      { code: "HRL_B_SUN", name: "일륜의 태양 성물 [V39 신규]", source: "별무리의 은하 성물 MAX(Lv.9) 달성시 해금 (블루콩 강화)", maxLevel: 9, option: "레벨당 트리거 데미지 +23%, 받는 트리거 데미지 -3.5%, 룬 효과 +1.5%, 룬 드랍률 +7% (최대 Lv.9)", baseVal: 23, unit: "%", type: "special" }
     ]
   },
   {
@@ -1192,12 +1275,12 @@ const RUNE_SYSTEM_V38 = {
       icon: "🔴",
       category: "일반 룬 (카우방 / 상급 사냥터)",
       baseMaxLevel: 50,
-      advMaxLevel: 70,
+      advMaxLevel: 90,
       perLevelDesc: "Lv당 힘 +40,000",
       lv50Summary: "힘 +2,000,000",
-      lv70Summary: "힘 +2,800,000",
-      source: "Lv.1~50: 카우방 몬스터 드랍 (힘의 룬) · Lv.51~70: 천공 용의 둥지 / 악몽의 성소 드랍 (상급 힘의 룬)",
-      costNote: "룬 아이템 소모로 강화 (콩 소모 없음)"
+      lv70Summary: "힘 +2,800,000 (Lv.90 카오스 시 +3,600,000)",
+      source: "Lv.1~50: 카우방 · Lv.51~70: 천공/악몽(상급 힘의 룬) · Lv.71~90: 카오스 카우방(카오스 힘의 룬)",
+      costNote: "룬 아이템 소모로 강화 (콩 소모 없음 · 카오스 룬은 Lv70 이상 시 Lv+1)"
     },
     {
       id: 2,
@@ -1209,12 +1292,12 @@ const RUNE_SYSTEM_V38 = {
       icon: "🟢",
       category: "일반 룬 (카우방 / 상급 사냥터)",
       baseMaxLevel: 50,
-      advMaxLevel: 70,
+      advMaxLevel: 90,
       perLevelDesc: "Lv당 민첩 +40,000",
       lv50Summary: "민첩 +2,000,000",
-      lv70Summary: "민첩 +2,800,000",
-      source: "Lv.1~50: 카우방 몬스터 드랍 (민첩의 룬) · Lv.51~70: 천공 용의 둥지 / 악몽의 성소 드랍 (상급 민첩의 룬)",
-      costNote: "룬 아이템 소모로 강화 (콩 소모 없음)"
+      lv70Summary: "민첩 +2,800,000 (Lv.90 카오스 시 +3,600,000)",
+      source: "Lv.1~50: 카우방 · Lv.51~70: 천공/악몽(상급 민첩의 룬) · Lv.71~90: 카오스 카우방(카오스 민첩의 룬)",
+      costNote: "룬 아이템 소모로 강화 (콩 소모 없음 · 카오스 룬은 Lv70 이상 시 Lv+1)"
     },
     {
       id: 3,
@@ -1226,12 +1309,12 @@ const RUNE_SYSTEM_V38 = {
       icon: "🔵",
       category: "일반 룬 (카우방 / 상급 사냥터)",
       baseMaxLevel: 50,
-      advMaxLevel: 70,
+      advMaxLevel: 90,
       perLevelDesc: "Lv당 지능 +40,000",
       lv50Summary: "지능 +2,000,000",
-      lv70Summary: "지능 +2,800,000",
-      source: "Lv.1~50: 카우방 몬스터 드랍 (지능의 룬) · Lv.51~70: 천공 용의 둥지 / 악몽의 성소 드랍 (상급 지능의 룬)",
-      costNote: "룬 아이템 소모로 강화 (콩 소모 없음)"
+      lv70Summary: "지능 +2,800,000 (Lv.90 카오스 시 +3,600,000)",
+      source: "Lv.1~50: 카우방 · Lv.51~70: 천공/악몽(상급 지능의 룬) · Lv.71~90: 카오스 카우방(카오스 지능의 룬)",
+      costNote: "룬 아이템 소모로 강화 (콩 소모 없음 · 카오스 룬은 Lv70 이상 시 Lv+1)"
     },
     {
       id: 4,
@@ -1243,12 +1326,12 @@ const RUNE_SYSTEM_V38 = {
       icon: "⚖️",
       category: "일반 룬 (카우방 / 상급 사냥터)",
       baseMaxLevel: 50,
-      advMaxLevel: 70,
+      advMaxLevel: 90,
       perLevelDesc: "Lv당 힘 / 민첩 / 지능 각 +15,000 (합산 +45,000)",
       lv50Summary: "올스탯 +750,000",
-      lv70Summary: "올스탯 +1,050,000",
-      source: "Lv.1~50: 카우방 몬스터 드랍 (균형의 룬) · Lv.51~70: 천공 용의 둥지 / 악몽의 성소 드랍 (상급 균형의 룬)",
-      costNote: "룬 아이템 소모로 강화 (콩 소모 없음)"
+      lv70Summary: "올스탯 +1,050,000 (Lv.90 카오스 시 +1,350,000)",
+      source: "Lv.1~50: 카우방 · Lv.51~70: 천공/악몽(상급 균형의 룬) · Lv.71~90: 카오스 카우방(카오스 균형의 룬)",
+      costNote: "룬 아이템 소모로 강화 (콩 소모 없음 · 카오스 룬은 Lv70 이상 시 Lv+1)"
     },
     {
       id: 5,
@@ -1260,12 +1343,12 @@ const RUNE_SYSTEM_V38 = {
       icon: "⚔️",
       category: "일반 룬 (카우방 / 상급 사냥터)",
       baseMaxLevel: 50,
-      advMaxLevel: 70,
+      advMaxLevel: 90,
       perLevelDesc: "Lv당 최종 피해 +1%",
       lv50Summary: "최종 피해 +50%",
-      lv70Summary: "최종 피해 +70%",
-      source: "Lv.1~50: 카우방 몬스터 드랍 (투지의 룬) · Lv.51~70: 천공 용의 둥지 / 악몽의 성소 드랍 (상급 투지의 룬)",
-      costNote: "룬 아이템 소모로 강화 (콩 소모 없음)"
+      lv70Summary: "최종 피해 +70% (Lv.90 카오스 시 +90%)",
+      source: "Lv.1~50: 카우방 · Lv.51~70: 천공/악몽(상급 투지의 룬) · Lv.71~90: 카오스 카우방(카오스 투지의 룬)",
+      costNote: "룬 아이템 소모로 강화 (콩 소모 없음 · 카오스 룬은 Lv70 이상 시 Lv+1)"
     },
     {
       id: 6,
@@ -1277,12 +1360,12 @@ const RUNE_SYSTEM_V38 = {
       icon: "🍀",
       category: "일반 룬 (카우방 / 상급 사냥터)",
       baseMaxLevel: 50,
-      advMaxLevel: 70,
+      advMaxLevel: 90,
       perLevelDesc: "Lv당 추가 드랍률 +1%",
       lv50Summary: "추가 드랍률 +50%",
-      lv70Summary: "추가 드랍률 +70%",
-      source: "Lv.1~50: 카우방 몬스터 드랍 (행운의 룬) · Lv.51~70: 천공 용의 둥지 / 악몽의 성소 드랍 (상급 행운의 룬)",
-      costNote: "룬 아이템 소모로 강화 (콩 소모 없음)"
+      lv70Summary: "추가 드랍률 +70% (Lv.90 카오스 시 +90%)",
+      source: "Lv.1~50: 카우방 · Lv.51~70: 천공/악몽(상급 행운의 룬) · Lv.71~90: 카오스 카우방(카오스 행운의 룬)",
+      costNote: "룬 아이템 소모로 강화 (콩 소모 없음 · 카오스 룬은 Lv70 이상 시 Lv+1)"
     }
   ],
   specialBaseRunes: [
@@ -1422,15 +1505,15 @@ const TIER_SYSTEM_V38 = {
   romanNumerals: ["I", "II", "III", "IV", "V"],
   tiers: [
     { tierIdx: 0, name: "브론즈 기사", minLv: 1, maxLv: 4, color: "#cd7f32", icon: "🥉", rewardFrag: 0, unlockDesc: "기본 시작 계급", showInTable: false },
-    { tierIdx: 1, name: "실버 기사", minLv: 5, maxLv: 9, color: "#cbd5e1", icon: "🥈", rewardFrag: 1, unlockDesc: "첫 달성 시 조각 1 지급", showInTable: false },
+    { tierIdx: 1, name: "실버 기사", minLv: 5, maxLv: 9, color: "#cbd5e1", icon: "🥈", rewardFrag: 1, unlockDesc: "첫 달성 시 조각 1 지급", showInTable: true },
     { tierIdx: 2, name: "골드 기사", minLv: 10, maxLv: 14, color: "#facc15", icon: "🥇", rewardFrag: 1, unlockDesc: "명예의 시련 1단계", showInTable: true },
-    { tierIdx: 3, name: "플래티넘 기사", minLv: 15, maxLv: 19, color: "#38bdf8", icon: "💠", rewardFrag: 1, unlockDesc: "첫 달성 시 조각 1 지급", showInTable: false },
+    { tierIdx: 3, name: "플래티넘 기사", minLv: 15, maxLv: 19, color: "#38bdf8", icon: "💠", rewardFrag: 1, unlockDesc: "첫 달성 시 조각 1 지급", showInTable: true },
     { tierIdx: 4, name: "다이아 기사", minLv: 20, maxLv: 24, color: "#60a5fa", icon: "💎", rewardFrag: 1, unlockDesc: "각인 [용맹] + 시련 2단계", showInTable: true },
-    { tierIdx: 5, name: "마스터 기사", minLv: 25, maxLv: 29, color: "#818cf8", icon: "⚔️", rewardFrag: 1, unlockDesc: "첫 달성 시 조각 1 지급", showInTable: false },
+    { tierIdx: 5, name: "마스터 기사", minLv: 25, maxLv: 29, color: "#818cf8", icon: "⚔️", rewardFrag: 1, unlockDesc: "첫 달성 시 조각 1 지급", showInTable: true },
     { tierIdx: 6, name: "그랜드 기사", minLv: 30, maxLv: 34, color: "#ef4444", icon: "🛡️", rewardFrag: 3, unlockDesc: "명예의 시련 3단계", showInTable: true },
-    { tierIdx: 7, name: "챌린저 기사", minLv: 35, maxLv: 39, color: "#f97316", icon: "🔥", rewardFrag: 3, unlockDesc: "첫 달성 시 조각 3 지급", showInTable: false },
+    { tierIdx: 7, name: "챌린저 기사", minLv: 35, maxLv: 39, color: "#f97316", icon: "🔥", rewardFrag: 3, unlockDesc: "첫 달성 시 조각 3 지급", showInTable: true },
     { tierIdx: 8, name: "크라운 기사", minLv: 40, maxLv: 44, color: "#c084fc", icon: "👑", rewardFrag: 3, unlockDesc: "각인 [수호] + 시련 4단계", showInTable: true },
-    { tierIdx: 9, name: "로얄 기사", minLv: 45, maxLv: 49, color: "#e879f9", icon: "⚜️", rewardFrag: 3, unlockDesc: "첫 달성 시 조각 3 지급", showInTable: false },
+    { tierIdx: 9, name: "로얄 기사", minLv: 45, maxLv: 49, color: "#e879f9", icon: "⚜️", rewardFrag: 3, unlockDesc: "첫 달성 시 조각 3 지급", showInTable: true },
     { tierIdx: 10, name: "기사왕", minLv: 50, maxLv: 54, color: "#fbbf24", icon: "🦁", rewardFrag: 3, unlockDesc: "각인 [영광] + 시련 5단계", showInTable: true },
     { tierIdx: 11, name: "성검 기사", minLv: 55, maxLv: 59, color: "#2dd4bf", icon: "🗡️", rewardFrag: 5, unlockDesc: "성검 정령 강화 확률 +5%", showInTable: true },
     { tierIdx: 12, name: "룬 기사", minLv: 60, maxLv: 64, color: "#38bdf8", icon: "🔮", rewardFrag: 5, unlockDesc: "룬 효과 +10% + 시련 6단계", showInTable: true },
@@ -2019,6 +2102,186 @@ const NEW_CONTINENT_RECIPES = [
     rank: "궁극",
     icon: "🐉🪄",
     upgradeTarget: "지능 +1,600만 / 모능 +300만 / 데미지 +150만 (천공 용의 둥지 최종 무기)"
+  },
+  {
+    id: "rec_v39_royal_crest",
+    category: "악세",
+    categoryKey: "accessory",
+    name: "왕도의 문장 [신급 · V39 시즌포인트 필수]",
+    coin: 0,
+    gold: 0,
+    materials: ["왕도의 문장 조합서 (잠긴 왕도)", "계시의 문장", "녹슨 파수병 휘장 x180", "젖은 기도서 x180", "근위대장의 인장 반지 x60", "잠긴 왕관 조각 x1"],
+    rank: "신급",
+    icon: "👑🏅",
+    upgradeTarget: "모든 능력치 +1,400만 / 데미지 +320만 / 방어력 +18만 (잠긴 왕도 최종 문장)"
+  },
+  {
+    id: "rec_v39_fallen_king_armor",
+    category: "방어구",
+    categoryKey: "armor",
+    name: "몰락한 왕의 갑주 [신급 · V39 시즌포인트 필수]",
+    coin: 0,
+    gold: 0,
+    materials: ["몰락한 왕의 갑주 조합서 (잠긴 왕도)", "지옥불 대족장의 갑옷", "침몰 기사의 투구 깃 x180", "산호 핵 x180", "근위대장의 인장 반지 x60", "잠긴 왕관 조각 x1"],
+    rank: "신급",
+    icon: "🛡️👑",
+    upgradeTarget: "모든 능력치 +800만 / 방어력 +45만 / 데미지 +300만 (잠긴 왕도 최종 갑주)"
+  },
+  {
+    id: "rec_v39_revelation_crest",
+    category: "악세",
+    categoryKey: "accessory",
+    name: "계시의 문장 [V39 신규 · 예언자의 묘역]",
+    coin: 0,
+    gold: 0,
+    materials: ["계시의 문장 조합서", "예언의 문장", "묘지기의 녹슨 열쇠 x150", "잠 못 든 화살촉 x150", "심판관의 유골함 x80", "대예언자의 수정구 x1"],
+    rank: "신급",
+    icon: "🔮🏅",
+    upgradeTarget: "모든능력치 +900만 / 데미지 +200만 / 방어력 +12만 (왕도의 문장 재료)"
+  },
+  {
+    id: "rec_v39_str_seal_lv4",
+    category: "악세",
+    categoryKey: "accessory",
+    name: "힘의 인장Lv4 [V39 시즌포인트 필수(택1)]",
+    coin: 0,
+    gold: 0,
+    materials: ["힘의 인장Lv4 조합서", "힘의 인장Lv3", "망령 기사의 영혼석 x120", "찢어진 예언서 x120", "심판관의 유골함 x40", "대예언자의 수정구 x1"],
+    rank: "신급",
+    icon: "📌🔴",
+    upgradeTarget: "힘 +800만 (예언자의 묘역 최종 인장)"
+  },
+  {
+    id: "rec_v39_agi_seal_lv4",
+    category: "악세",
+    categoryKey: "accessory",
+    name: "민첩의 인장Lv4 [V39 시즌포인트 필수(택1)]",
+    coin: 0,
+    gold: 0,
+    materials: ["민첩의 인장Lv4 조합서", "민첩의 인장Lv3", "망령 기사의 영혼석 x120", "찢어진 예언서 x120", "심판관의 유골함 x40", "대예언자의 수정구 x1"],
+    rank: "신급",
+    icon: "📌🟢",
+    upgradeTarget: "민첩 +800만 (예언자의 묘역 최종 인장)"
+  },
+  {
+    id: "rec_v39_int_seal_lv4",
+    category: "악세",
+    categoryKey: "accessory",
+    name: "지능의 인장Lv4 [V39 시즌포인트 필수(택1)]",
+    coin: 0,
+    gold: 0,
+    materials: ["지능의 인장Lv4 조합서", "지능의 인장Lv3", "망령 기사의 영혼석 x120", "찢어진 예언서 x120", "심판관의 유골함 x40", "대예언자의 수정구 x1"],
+    rank: "신급",
+    icon: "📌🔵",
+    upgradeTarget: "지능 +800만 (예언자의 묘역 최종 인장)"
+  },
+  {
+    id: "rec_v39_dawn_ring",
+    category: "악세",
+    categoryKey: "accessory",
+    name: "여명의 반지 [V39 시즌포인트 필수 · 문장/반지]",
+    coin: 0,
+    gold: 0,
+    materials: ["여명의 반지 조합서", "몽마군주의 반지", "빛바랜 휘장 x150", "퇴색한 검 조각 x150", "집행관의 인장 x80", "여명의 핵 x1"],
+    rank: "신급",
+    icon: "💍🌅",
+    upgradeTarget: "모든능력치 +1,000만 / 데미지 +220만 (빛바랜 성채 최종 반지)"
+  },
+  {
+    id: "rec_v39_dawn_necklace",
+    category: "악세",
+    categoryKey: "accessory",
+    name: "새벽 사냥꾼의 목걸이 [V39 시즌포인트 필수 · 목걸이]",
+    coin: 0,
+    gold: 0,
+    materials: ["새벽 사냥꾼의 목걸이 조합서", "악몽 사냥꾼의 목걸이", "그을린 기도서 x120", "균열 대리석 x120", "집행관의 인장 x40", "여명의 핵 x1"],
+    rank: "신급",
+    icon: "📿🌅",
+    upgradeTarget: "모든능력치 +650만 / 방어력 +14만 (빛바랜 성채 최종 목걸이)"
+  },
+  {
+    id: "rec_v39_chaos_crown",
+    category: "특수/기타",
+    categoryKey: "etc",
+    name: "카오스 정복자의 왕관 [V39 신규 · 투구 부위]",
+    coin: 0,
+    gold: 0,
+    materials: ["카오스 정복자의 왕관 조합서", "카우방 정복자의 왕관", "카오스 광석 x150", "카오스 도끼날 x150", "장군의 휘장 x80", "타우루스의 뿔 x1"],
+    rank: "신급",
+    icon: "👑🔥",
+    upgradeTarget: "힘 +1,300만 / 민첩 +1,200만 / 지능 +1,500만 (카우방 발동 피해 2배)"
+  },
+  {
+    id: "rec_v39_relic_lantern",
+    category: "특수/기타",
+    categoryKey: "etc",
+    name: "광부의 카오스 랜턴 [V39 고유 유물 · 유물 부위]",
+    coin: 0,
+    gold: 0,
+    materials: ["카오스 카우방 드랍 [봉인된 혼돈 유물함] (거래 가능 · 유물 1개만 장착)"],
+    rank: "신급",
+    icon: "🏮",
+    upgradeTarget: "모든능력치 +200만 / 아이템 드랍률 +50%"
+  },
+  {
+    id: "rec_v39_relic_axe",
+    category: "특수/기타",
+    categoryKey: "etc",
+    name: "피의 도끼날 [V39 고유 유물 · 유물 부위]",
+    coin: 0,
+    gold: 0,
+    materials: ["카오스 카우방 드랍 [봉인된 혼돈 유물함] (거래 가능 · 유물 1개만 장착)"],
+    rank: "신급",
+    icon: "🪓",
+    upgradeTarget: "데미지 +200만 / 공격 시 5% 확률로 주변 피해 + 3초간 출혈"
+  },
+  {
+    id: "rec_v39_relic_totem",
+    category: "특수/기타",
+    categoryKey: "etc",
+    name: "혼돈의 토템 [V39 고유 유물 · 유물 부위]",
+    coin: 0,
+    gold: 0,
+    materials: ["카오스 카우방 드랍 [봉인된 혼돈 유물함] (거래 가능 · 유물 1개만 장착)"],
+    rank: "신급",
+    icon: "🗿",
+    upgradeTarget: "지능 +500만 / 공격 시 4% 확률로 연쇄 번개 5회"
+  },
+  {
+    id: "rec_v39_relic_shield",
+    category: "특수/기타",
+    categoryKey: "etc",
+    name: "흑철 방패 [V39 고유 유물 · 유물 부위]",
+    coin: 0,
+    gold: 0,
+    materials: ["카오스 카우방 드랍 [봉인된 혼돈 유물함] (거래 가능 · 유물 1개만 장착)"],
+    rank: "신급",
+    icon: "🛡️",
+    upgradeTarget: "모든능력치 +300만 / 받는 트리거 데미지 -8%"
+  },
+  {
+    id: "rec_v39_relic_banner",
+    category: "특수/기타",
+    categoryKey: "etc",
+    name: "장군의 혼돈 군기 [V39 고유 유물 · 유물 부위]",
+    coin: 0,
+    gold: 0,
+    materials: ["카오스 카우방 드랍 [봉인된 혼돈 유물함] (거래 가능 · 유물 1개만 장착)"],
+    rank: "신급",
+    icon: "🚩",
+    upgradeTarget: "모든능력치 +600만"
+  },
+  {
+    id: "rec_v39_relic_horn",
+    category: "특수/기타",
+    categoryKey: "etc",
+    name: "황제의 뿔피리 [V39 고유 유물 · 유물 부위]",
+    coin: 0,
+    gold: 0,
+    materials: ["카오스 카우방 드랍 [봉인된 혼돈 유물함] (거래 가능 · 유물 1개만 장착)"],
+    rank: "신급",
+    icon: "📯",
+    upgradeTarget: "모든능력치 +800만 / 공격 시 3% 확률로 범위 900 대폭발"
   },
   {
     id: "rec_v38_dream_lord_ring",
@@ -2938,13 +3201,13 @@ const CONTINENT_UPGRADE_BRIDGES = [
 const SEASON_POINT_REQUIREMENTS = [
   {
     id: "sp_gaia",
-    name: "푸른 가이아의 특혜[조합체]",
-    rank: "조합체",
-    icon: "🌿",
+    name: "왕도의 문장 [신급 · V39 시즌포인트 필수]",
+    rank: "신급",
+    icon: "👑",
     totalCoin: 331,
     totalGold: 400000,
-    stepCount: 8,
-    summaryDesc: "보물1~4(x3) ➔ 데몬갑옷(x3) ➔ 3트로피3(x2) + 스피릿방패 ➔ 고대갑옷 ➔ 고대책 ➔ 가이아 ➔ 푸른 가이아",
+    stepCount: 7,
+    summaryDesc: "고대갑옷 ➔ 가이아 ➔ 푸른 가이아 ➔ 예언의 문장 ➔ 계시의 문장 ➔ 왕도의 문장 (잠긴 왕도)",
     steps: [
       {
         step: 1,
@@ -2973,16 +3236,30 @@ const SEASON_POINT_REQUIREMENTS = [
         coin: 3,
         gold: 0,
         materials: ["푸른 가이아의 특혜 조합서", "가이아의 특혜[조합체]", "가이아의 수액[조합재료]", "봉인된 가이아의 심장[조합재료]"]
+      },
+      {
+        step: 5,
+        target: "계시의 문장 (예언자의 묘역)",
+        coin: 0,
+        gold: 0,
+        materials: ["예언의 문장", "묘지기의 녹슨 열쇠 150개", "잠 못 든 화살촉 150개", "심판관의 유골함 80개", "대예언자의 수정구 1개", "계시의 문장 조합서"]
+      },
+      {
+        step: 6,
+        target: "왕도의 문장 [신급 · V39 필수]",
+        coin: 0,
+        gold: 0,
+        materials: ["계시의 문장", "녹슨 파수병 휘장 180개", "젖은 기도서 180개", "근위대장의 인장 반지 60개", "잠긴 왕관 조각 1개", "왕도의 문장 조합서"]
       }
     ],
     rawMaterials: [
-      { name: "제국 주화", count: "331개", type: "currency" },
-      { name: "골드", count: "40만 Gold", type: "currency" },
-      { name: "고대의갑옷[조합체]", count: "1개", type: "equip" },
-      { name: "타락한 가이아의 가지", count: "1개", type: "mat" },
-      { name: "가이아의 수액", count: "2개", type: "mat" },
-      { name: "봉인된 가이아의 심장", count: "1개", type: "mat" },
-      { name: "푸른 가이아의 특혜 조합서", count: "1개", type: "recipe" }
+      { name: "제국 주화 (푸른 가이아 포함)", count: "331개", type: "currency" },
+      { name: "계시의 문장", count: "1개", type: "equip" },
+      { name: "녹슨 파수병 휘장", count: "180개", type: "mat" },
+      { name: "젖은 기도서", count: "180개", type: "mat" },
+      { name: "근위대장의 인장 반지", count: "60개", type: "mat" },
+      { name: "잠긴 왕관 조각", count: "1개", type: "boss_mat" },
+      { name: "왕도의 문장 조합서", count: "1개", type: "recipe" }
     ]
   },
   {
@@ -3044,13 +3321,13 @@ const SEASON_POINT_REQUIREMENTS = [
   },
   {
     id: "sp_nightmare_hunter",
-    name: "악몽 사냥꾼의 목걸이[조합체]",
-    rank: "조합체",
+    name: "새벽 사냥꾼의 목걸이 [V39 시즌포인트 필수]",
+    rank: "신급",
     icon: "📿",
     totalCoin: 4,
     totalGold: 0,
-    stepCount: 4,
-    summaryDesc: "파란빛 목걸이 ➔ 그림자 목걸이 ➔ 치프틴 그람의 목걸이 ➔ 악몽 사냥꾼의 목걸이 (*치프틴 그람 인정 불가)",
+    stepCount: 5,
+    summaryDesc: "파란빛 ➔ 그림자 ➔ 치프틴 그람 ➔ 악몽 사냥꾼 ➔ 새벽 사냥꾼의 목걸이 (빛바랜 성채)",
     steps: [
       {
         step: 1,
@@ -3079,27 +3356,34 @@ const SEASON_POINT_REQUIREMENTS = [
         coin: 0,
         gold: 0,
         materials: ["치프틴 그람의 목걸이[조합체]", "몽마의 향 120개", "잠식된 꿈 결정 120개", "문지기의 열쇠 40개", "몽마군주의 눈 1개", "악몽 사냥꾼의 목걸이 조합서"]
+      },
+      {
+        step: 5,
+        target: "새벽 사냥꾼의 목걸이 (V39 필수)",
+        coin: 0,
+        gold: 0,
+        materials: ["악몽 사냥꾼의 목걸이", "그을린 기도서 120개", "균열 대리석 120개", "집행관의 인장 40개", "여명의 핵 1개", "새벽 사냥꾼의 목걸이 조합서"]
       }
     ],
     rawMaterials: [
       { name: "제국 주화", count: "4개", type: "currency" },
-      { name: "치프틴 그람의 목걸이", count: "1개", type: "equip" },
-      { name: "몽마의 향", count: "120개", type: "mat" },
-      { name: "잠식된 꿈 결정", count: "120개", type: "mat" },
-      { name: "문지기의 열쇠", count: "40개", type: "mat" },
-      { name: "몽마군주의 눈", count: "1개", type: "boss_mat" },
-      { name: "악몽 사냥꾼의 목걸이 조합서", count: "1개", type: "recipe" }
+      { name: "악몽 사냥꾼의 목걸이", count: "1개", type: "equip" },
+      { name: "그을린 기도서", count: "120개", type: "mat" },
+      { name: "균열 대리석", count: "120개", type: "mat" },
+      { name: "집행관의 인장", count: "40개", type: "mat" },
+      { name: "여명의 핵", count: "1개", type: "boss_mat" },
+      { name: "새벽 사냥꾼의 목걸이 조합서", count: "1개", type: "recipe" }
     ]
   },
   {
     id: "sp_dream_lord",
-    name: "몽마군주의 반지[반 신급]",
-    rank: "반 신급",
+    name: "여명의 반지 [V39 시즌포인트 필수]",
+    rank: "신급",
     icon: "💍",
     totalCoin: 49,
     totalGold: 1000000,
     stepCount: 4,
-    summaryDesc: "긴급용 무기 ➔ 핑크게이의 문장 ➔ 나이트메어 반지 ➔ 몽마군주의 반지 (*나이트메어 반지 인정 불가)",
+    summaryDesc: "긴급용 무기 ➔ 핑크게이의 문장 ➔ 나이트메어 반지 ➔ 몽마군주의 반지 ➔ 여명의 반지 (빛바랜 성채)",
     steps: [
       {
         step: 1,
@@ -3121,28 +3405,35 @@ const SEASON_POINT_REQUIREMENTS = [
         coin: 0,
         gold: 0,
         materials: ["나이트메어 반지[반 신급]", "악몽의 실타래 150개", "흉몽 파편 150개", "문지기의 열쇠 80개", "몽마군주의 눈 1개", "몽마군주의 반지 조합서"]
+      },
+      {
+        step: 4,
+        target: "여명의 반지 (V39 필수)",
+        coin: 0,
+        gold: 0,
+        materials: ["몽마군주의 반지", "빛바랜 휘장 150개", "퇴색한 검 조각 150개", "집행관의 인장 80개", "여명의 핵 1개", "여명의 반지 조합서"]
       }
     ],
     rawMaterials: [
       { name: "제국 주화 (문장 포함)", count: "49개", type: "currency" },
       { name: "골드 (문장 포함)", count: "100만 Gold", type: "currency" },
-      { name: "나이트메어 반지[반 신급]", count: "1개", type: "equip" },
-      { name: "악몽의 실타래", count: "150개", type: "mat" },
-      { name: "흉몽 파편", count: "150개", type: "mat" },
-      { name: "문지기의 열쇠", count: "80개", type: "mat" },
-      { name: "몽마군주의 눈", count: "1개", type: "boss_mat" },
-      { name: "몽마군주의 반지 조합서", count: "1개", type: "recipe" }
+      { name: "몽마군주의 반지", count: "1개", type: "equip" },
+      { name: "빛바랜 휘장", count: "150개", type: "mat" },
+      { name: "퇴색한 검 조각", count: "150개", type: "mat" },
+      { name: "집행관의 인장", count: "80개", type: "mat" },
+      { name: "여명의 핵", count: "1개", type: "boss_mat" },
+      { name: "여명의 반지 조합서", count: "1개", type: "recipe" }
     ]
   },
   {
     id: "sp_hellfire_chief",
-    name: "지옥불 대족장의 갑옷[조합체]",
-    rank: "조합체",
+    name: "몰락한 왕의 갑주 [신급 · V39 시즌포인트 필수]",
+    rank: "신급",
     icon: "🛡️",
     totalCoin: 265,
     totalGold: 400000,
-    stepCount: 3,
-    summaryDesc: "고대의갑옷 ➔ 지옥불 수호자의 갑옷 ➔ 지옥불 대족장의 갑옷 (*고대갑옷/수호자갑옷 인정 불가)",
+    stepCount: 4,
+    summaryDesc: "고대의갑옷 ➔ 지옥불 수호자 ➔ 지옥불 대족장 ➔ 몰락한 왕의 갑주 (잠긴 왕도)",
     steps: [
       {
         step: 1,
@@ -3164,29 +3455,34 @@ const SEASON_POINT_REQUIREMENTS = [
         coin: 0,
         gold: 0,
         materials: ["지옥불 수호자의 갑옷[조합체]", "심연의 토템 파편 100개", "타락한 투사의 인장 100개", "요새 장군의 군단 휘장 50개", "지옥불 대족장의 심장 1개", "지옥불 대족장의 갑옷 조합서"]
+      },
+      {
+        step: 4,
+        target: "몰락한 왕의 갑주 [신급 · V39 필수]",
+        coin: 0,
+        gold: 0,
+        materials: ["지옥불 대족장의 갑옷[조합체]", "침몰 기사의 투구 깃 180개", "산호 핵 180개", "근위대장의 인장 반지 60개", "잠긴 왕관 조각 1개", "몰락한 왕의 갑주 조합서"]
       }
     ],
     rawMaterials: [
       { name: "제국 주화", count: "265개", type: "currency" },
-      { name: "골드", count: "40만 Gold", type: "currency" },
-      { name: "고대의갑옷", count: "1개", type: "equip" },
-      { name: "지옥불 뿔 조각", count: "100개", type: "mat" },
-      { name: "지옥불 쇠사슬", count: "100개", type: "mat" },
-      { name: "심연의 토템 파편", count: "100개", type: "mat" },
-      { name: "타락한 투사의 인장", count: "100개", type: "mat" },
-      { name: "요새 장군의 군단 휘장", count: "50개", type: "mat" },
-      { name: "지옥불 대족장의 심장", count: "1개", type: "boss_mat" }
+      { name: "지옥불 대족장의 갑옷", count: "1개", type: "equip" },
+      { name: "침몰 기사의 투구 깃", count: "180개", type: "mat" },
+      { name: "산호 핵", count: "180개", type: "mat" },
+      { name: "근위대장의 인장 반지", count: "60개", type: "mat" },
+      { name: "잠긴 왕관 조각", count: "1개", type: "boss_mat" },
+      { name: "몰락한 왕의 갑주 조합서", count: "1개", type: "recipe" }
     ]
   },
   {
     id: "sp_seal_lv3",
-    name: "힘/민첩/지능의 인장 Lv3",
+    name: "힘/민첩/지능의 인장 Lv4 [V39 시즌포인트 필수]",
     rank: "신급",
     icon: "💎",
     totalCoin: 5,
     totalGold: 0,
-    stepCount: 3,
-    summaryDesc: "인장 Lv1 ➔ 힘/민첩/지능 인장 Lv2 (5주화) ➔ 인장 Lv3 (*인장 Lv2 인정 불가, 올스탯 +250,000)",
+    stepCount: 4,
+    summaryDesc: "인장 Lv1 ➔ Lv2 (5주화) ➔ Lv3 ➔ 인장 Lv4 (예언자의 묘역, 해당 능력치 +800만)",
     steps: [
       {
         step: 1,
@@ -3208,16 +3504,23 @@ const SEASON_POINT_REQUIREMENTS = [
         coin: 0,
         gold: 0,
         materials: ["해당 Lv2 인장 1개", "심연 해적의 금화 150개", "나가 여왕의 진주 150개", "심연의 닻 문장 80개", "대제독의 나침반 1개", "인장 Lv3 조합서"]
+      },
+      {
+        step: 4,
+        target: "힘/민첩/지능의 인장 Lv4 [V39 필수]",
+        coin: 0,
+        gold: 0,
+        materials: ["해당 Lv3 인장 1개", "망령 기사의 영혼석 120개", "찢어진 예언서 120개", "심판관의 유골함 40개", "대예언자의 수정구 1개", "인장 Lv4 조합서"]
       }
     ],
     rawMaterials: [
       { name: "제국 주화 (Lv2 포함)", count: "5개", type: "currency" },
-      { name: "힘/민첩/지능의 인장 Lv2", count: "1개", type: "equip" },
-      { name: "심연 해적의 금화", count: "150개", type: "mat" },
-      { name: "나가 여왕의 진주", count: "150개", type: "mat" },
-      { name: "심연의 닻 문장", count: "80개", type: "mat" },
-      { name: "대제독의 나침반", count: "1개", type: "boss_mat" },
-      { name: "인장 Lv3 조합서", count: "1개", type: "recipe" }
+      { name: "힘/민첩/지능의 인장 Lv3", count: "1개", type: "equip" },
+      { name: "망령 기사의 영혼석", count: "120개", type: "mat" },
+      { name: "찢어진 예언서", count: "120개", type: "mat" },
+      { name: "심판관의 유골함", count: "40개", type: "mat" },
+      { name: "대예언자의 수정구", count: "1개", type: "boss_mat" },
+      { name: "인장 Lv4 조합서", count: "1개", type: "recipe" }
     ]
   },
   {
